@@ -1,0 +1,15 @@
+assert_lefthook_installed: true
+glob_matcher: doublestar
+
+pre-commit:
+  piped: true
+  jobs:
+    - name: oxfmt
+      glob: "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,jsonc,md,mdx,css,scss,yaml,yml,html,svelte,astro}"
+      run: ./node_modules/.bin/oxfmt --write --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+
+    - name: oxlint
+      glob: "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"
+      run: ./node_modules/.bin/oxlint --fix --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true

@@ -1,0 +1,6 @@
+assert_lefthook_installed: true
+
+commit-msg:
+  jobs:
+    - name: conventional-commits
+      run: node ./node_modules/@iivanpopov/lefthook/dist/lint-commit-msg.js {1}

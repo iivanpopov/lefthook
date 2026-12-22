@@ -1,0 +1,25 @@
+assert_lefthook_installed: true
+glob_matcher: doublestar
+
+pre-commit:
+  piped: true
+  jobs:
+    - name: vp-fmt
+      glob: "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,jsonc,md,mdx,css,scss,yaml,yml,html,svelte,astro}"
+      run: vp fmt --write {staged_files}
+      stage_fixed: true
+
+    - name: vp-lint
+      glob: "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"
+      run: vp lint --fix {staged_files}
+      stage_fixed: true
+
+prepare-commit-msg:
+  jobs:
+    - name: commit-emoji
+      run: node ./node_modules/@iivanpopov/lefthook/dist/prepare-commit-msg.js {1}
+
+commit-msg:
+  jobs:
+    - name: conventional-commits
+      run: node ./node_modules/@iivanpopov/lefthook/dist/lint-commit-msg.js {1}

@@ -1,0 +1,6 @@
+assert_lefthook_installed: true
+
+prepare-commit-msg:
+  jobs:
+    - name: commit-emoji
+      run: node ./node_modules/@iivanpopov/lefthook/dist/prepare-commit-msg.js {1}

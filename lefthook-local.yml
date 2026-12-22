@@ -1,0 +1,9 @@
+prepare-commit-msg:
+  jobs:
+    - name: commit-emoji
+      run: node ./dist/prepare-commit-msg.js {1}
+
+commit-msg:
+  jobs:
+    - name: conventional-commits
+      run: node ./dist/lint-commit-msg.js {1}

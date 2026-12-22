@@ -1,0 +1,10 @@
+assert_lefthook_installed: true
+glob_matcher: doublestar
+
+pre-commit:
+  piped: true
+  jobs:
+    - name: stylelint
+      glob: "**/*.css"
+      run: ./node_modules/.bin/stylelint --allow-empty-input --fix {staged_files}
+      stage_fixed: true
