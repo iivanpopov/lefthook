@@ -67,6 +67,7 @@
     "prepare": "lefthook install --reset-hooks-path"
   },
   "devDependencies": {
+    "@iivanpopov/oxfmt": "^0.1.0",
     "@types/node": "^26.6.12",
     "lefthook": "^2.3.3",
     "typescript": "^7.1.2",

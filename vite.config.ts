@@ -1,3 +1,4 @@
+import { oxfmt } from "@iivanpopov/oxfmt"
 import { defineConfig } from "vite-plus"
 
 export default defineConfig({
@@ -12,36 +13,7 @@ export default defineConfig({
   test: {
     include: ["src/**/*.test.ts"],
   },
-  fmt: {
-    printWidth: 100,
-    tabWidth: 2,
-    useTabs: false,
-    semi: false,
-    singleQuote: false,
-    jsxSingleQuote: false,
-    quoteProps: "as-needed",
-    trailingComma: "all",
-    arrowParens: "always",
-    endOfLine: "lf",
-    jsdoc: true,
-    sortPackageJson: true,
-    ignorePatterns: ["dist/**"],
-    sortImports: {
-      newlinesBetween: false,
-      groups: [
-        "type-builtin",
-        "value-builtin",
-        { newlinesBetween: true },
-        "type-external",
-        "value-external",
-        { newlinesBetween: true },
-        ["type-parent", "type-sibling", "type-index"],
-        ["value-parent", "value-sibling", "value-index"],
-        { newlinesBetween: true },
-        "unknown",
-      ],
-    },
-  },
+  fmt: oxfmt(),
   lint: {
     plugins: ["oxc", "typescript", "unicorn", "import"],
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
