@@ -68,6 +68,7 @@
   },
   "devDependencies": {
     "@iivanpopov/oxfmt": "^0.1.0",
+    "@iivanpopov/oxlint": "^0.1.2",
     "@types/node": "^26.6.12",
     "lefthook": "^2.3.3",
     "typescript": "^7.1.2",

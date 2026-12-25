@@ -7,3 +7,4 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - "@iivanpopov/oxfmt@0.1.0"
+  - "@iivanpopov/oxlint@0.1.2"

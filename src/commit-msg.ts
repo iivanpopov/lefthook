@@ -18,7 +18,7 @@ export const DEFAULT_COMMIT_TYPES = [
 const SYSTEM_COMMIT_RE = /^(?:Merge|Revert|fixup!|squash!|amend!)\s+\S/
 const SUBJECT_RE = /^[ \t]*([^\s#][^\r\n]*)/m
 
-const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+const escapeRegExp = (value: string): string => value.replaceAll(/[.*+?^${}()|[\]\\]/g, "\\$&")
 
 export interface PrepareCommitMessageOptions {
   /**
@@ -84,8 +84,11 @@ export const lintCommitMessage = (
   }
 
   const typesPattern = types.map(escapeRegExp).join("|")
-  const prefixPattern =
-    prefix.length > 0 ? (requirePrefix ? escapeRegExp(prefix) : `(?:${escapeRegExp(prefix)})?`) : ""
+  let prefixPattern = ""
+  if (prefix.length > 0) {
+    const escapedPrefix = escapeRegExp(prefix)
+    prefixPattern = requirePrefix ? escapedPrefix : `(?:${escapedPrefix})?`
+  }
   const conventionalRe = new RegExp(
     `^${prefixPattern}(?:${typesPattern})(?:\\([a-z0-9-]+\\))?!?: \\S`,
     "u",
