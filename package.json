@@ -1,6 +1,6 @@
 {
   "name": "@iivanpopov/lefthook",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Atomic and combined Lefthook presets (vp, oxc, stylelint, commit-emoji, conventional-commits)",
   "keywords": [
     "commit-msg",
