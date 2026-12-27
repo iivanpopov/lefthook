@@ -6,5 +6,5 @@ pre-commit:
   jobs:
     - name: vp-lint
       glob: "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"
-      run: vp lint --fix {staged_files}
+      run: vp lint --fix --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true

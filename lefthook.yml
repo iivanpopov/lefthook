@@ -6,12 +6,12 @@ pre-commit:
   jobs:
     - name: vp-fmt
       glob: "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,jsonc,md,mdx,css,scss,yaml,yml,html,svelte,astro}"
-      run: vp fmt --write {staged_files}
+      run: vp fmt --write --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
 
     - name: vp-lint
       glob: "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"
-      run: vp lint --fix {staged_files}
+      run: vp lint --fix --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
 
 prepare-commit-msg:
