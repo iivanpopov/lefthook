@@ -54,7 +54,9 @@ it("lefthook dump resolves vp.yml and oxc.yml shortcuts", () => {
   )
   const vpDump = execFileSync(lefthookBin, ["dump"], { cwd: vpDir, encoding: "utf8" })
   expect(vpDump).toContain("name: vp-fmt")
+  expect(vpDump).toContain("vp fmt --write --no-error-on-unmatched-pattern {staged_files}")
   expect(vpDump).toContain("name: vp-lint")
+  expect(vpDump).toContain("vp lint --fix --no-error-on-unmatched-pattern {staged_files}")
   expect(vpDump).not.toContain("prepare-commit-msg:")
   expect(vpDump).not.toContain("commit-msg:")
 
