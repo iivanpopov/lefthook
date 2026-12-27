@@ -2,9 +2,9 @@ name: CI
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, dev]
   push:
-    branches: [main]
+    branches: [main, dev]
   workflow_dispatch:
 
 permissions:
@@ -33,6 +33,9 @@ jobs:
           cache: true
           require-lockfile: true
 
+      - name: Build package
+        run: pnpm build
+
       - name: Check formatting and lint
         run: pnpm check
 
@@ -42,5 +45,5 @@ jobs:
       - name: Run tests
         run: pnpm test
 
-      - name: Build and check package tarball
-        run: pnpm build && npm pack --dry-run
+      - name: Check package tarball
+        run: npm pack --dry-run
