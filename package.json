@@ -10,6 +10,10 @@
     "prepare-commit-msg",
     "vite-plus"
   ],
+  "homepage": "https://github.com/iivanpopov/lefthook#readme",
+  "bugs": {
+    "url": "https://github.com/iivanpopov/lefthook/issues"
+  },
   "license": "ISC",
   "author": "Ivan Popov <iivanpopov@proton.me>",
   "repository": {
